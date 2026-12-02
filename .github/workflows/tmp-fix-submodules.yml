@@ -1,0 +1,19 @@
+name: Fix submodules (one-time)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git update-index --add --cacheinfo 160000,c65557e90e90c23e62101e69bbdc98af9f6c7ce5,metroproto
+          git update-index --add --cacheinfo 160000,a8b2545eec71e0f53ecead2d583e7b6baa42684d,opusDecoder/src/main/jni/libopus
+          git status --short
+          git ls-files -s metroproto opusDecoder/src/main/jni/libopus
+          git commit -m "Register metroproto and libopus submodules"
+          git push
